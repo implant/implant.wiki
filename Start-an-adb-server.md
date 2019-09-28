@@ -8,4 +8,6 @@ Implant cannot access your Android device from within a Docker container. To get
 
 1. Download Android's [platform-tools](https://developer.android.com/studio/releases/platform-tools)
 2. Unzip the platform-tools
-3. Open a terminal and run `platform-tools/adb -a server` - **don't forget the `-a` flag!**
+3. Open a terminal and run `platform-tools/adb -a nodaemon server`
+    * **`-a` is required**, otherwise Implant cannot connect to it
+    * `nodaemon` is optional, but it prevents adb from stopping due to inactivity
