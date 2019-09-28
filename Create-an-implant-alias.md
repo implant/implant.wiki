@@ -22,8 +22,8 @@ alias implant=docker run \
   -v $HOME/.implant/keys/adbkey:/root/.android/adbkey \
   -v $HOME/.implant/keys/adbkey.pub:/root/.android/adbkey.pub \
   -v /dev/usb \
-  --privileged
-bakerba/implant
+  --privileged \
+  bakerba/implant
 ```  
 
 ### Windows
