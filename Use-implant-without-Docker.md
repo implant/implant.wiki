@@ -18,4 +18,5 @@ Implant is intended for use with Docker, however, if you really, really, *really
     wget https://dl.google.com/android/repository/sdk-tools-linux-4333796.zip
     unzip sdk-tools-linux-4333796.zip -d $HOME/Android/Sdk
     yes | $HOME/Android/Sdk/tools/bin/sdkmanager --licenses
+    $HOME/Android/Sdk/tools/bin/sdkmanager "platform-tools"
     ```
