@@ -1,4 +1,4 @@
-Invoking `docker run` can get tedious so you should create an `implant` alias. But first make sure you've [saved your keys](https://github.com/abaker/implant/wiki/Don't-lose-your-keys!)!
+Invoking `docker run` can get tedious, so you should create an `implant` alias. But first make sure you've [saved your keys](https://github.com/abaker/implant/wiki/Don't-lose-your-keys!)!
 
 ### macOS
 
