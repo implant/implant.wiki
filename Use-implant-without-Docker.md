@@ -4,7 +4,7 @@ Implant is intended for use with Docker, however, if you really, really, *really
 
 *This will probably be automated at some point*
 
-* `sudo apt-get install -y git wget unzip openjdk-8-jdk`
+* `sudo apt-get install -y git wget unzip less openjdk-8-jdk`
 * yq must be on your path, e.g.
     ```
     mkdir $HOME/bin
