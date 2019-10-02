@@ -12,6 +12,7 @@ Add the following alias to your shell:
 ```
 alias implant=KSPASS=$(security find-generic-password -s implant -w) docker run \
   --rm \
+  -i \
   -e KSPASS \
   -v $HOME/.implant/keys/release.keystore:/root/.android/release.keystore \
   bakerba/implant
@@ -29,6 +30,7 @@ Add the following alias to your shell:
 ```
 alias implant=KSPASS=<your-keystore-password> docker run \
   --rm \
+  -i \
   -e KSPASS \
   --privileged \
   -v /dev/bus/usb \
