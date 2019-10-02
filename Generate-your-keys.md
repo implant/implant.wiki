@@ -8,6 +8,6 @@ docker run \
   --rm \
   --interactive \
   --tty \
-  -v $HOME/.implant/keys:/root/.implant/out \
+  -v $HOME/.implant/keys:/root/.implant/output \
   bakerba/implant keygen
 ```
