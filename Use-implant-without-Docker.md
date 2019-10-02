@@ -1,4 +1,4 @@
-Implant is intended for use with Docker, however, if you really, really, *really* want to, you can run `implant.sh` on a Debian-based distro
+Implant is intended for use with Docker, however, if you really, really, *really* want to, you can run `implant.sh` on a Debian-based distro. `implant.sh` may run on additional platforms in the future.
 
 ### Setup
 
