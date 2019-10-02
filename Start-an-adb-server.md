@@ -1,4 +1,4 @@
-Implant cannot access your Android device from Docker for Mac or Docker for Windows. To get around this you must run an Android Debug Bridge server outside of Docker.
+Implant cannot access your Android device from Docker for Mac or Docker for Windows. To get around this you must run an Android Debug Bridge server outside of Docker
 
 ### Linux
 You don't need to start an adb server
