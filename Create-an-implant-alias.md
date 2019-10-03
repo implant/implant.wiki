@@ -20,10 +20,9 @@ alias implant="KSPASS=$(security find-generic-password -s implant -w) docker run
 
 ### Linux
 
+* TODO: use secret-tool for KSPASS?
 * Mount your Android device with `--privileged -v /dev/bus/usb`
-* Mount your `release.keystore`
 * Mount `adbkey` and `adbkey.pub` to re-use your debug authorization across containers
-* Provide your keystore password in a KSPASS environment variable
 
 Add the following alias to your shell:
 
