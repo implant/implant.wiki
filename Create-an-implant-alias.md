@@ -10,12 +10,12 @@ security add-generic-password -a $USER -s implant -w
 Add the following alias to your shell:
 
 ```
-alias implant=KSPASS=$(security find-generic-password -s implant -w) docker run \
+alias implant="KSPASS=$(security find-generic-password -s implant -w) docker run \
   --rm \
   -i \
   -e KSPASS \
   -v $HOME/.implant/keys/release.keystore:/root/.android/release.keystore \
-  bakerba/implant
+  bakerba/implant"
 ```  
 
 ### Linux
@@ -28,7 +28,7 @@ alias implant=KSPASS=$(security find-generic-password -s implant -w) docker run 
 Add the following alias to your shell:
 
 ```
-alias implant=KSPASS=<your-keystore-password> docker run \
+alias implant="KSPASS=<your-keystore-password> docker run \
   --rm \
   -i \
   -e KSPASS \
@@ -37,7 +37,7 @@ alias implant=KSPASS=<your-keystore-password> docker run \
   -v $HOME/.implant/keys/release.keystore:/root/.android/release.keystore \
   -v $HOME/.implant/keys/adbkey:/root/.android/adbkey \
   -v $HOME/.implant/keys/adbkey.pub:/root/.android/adbkey.pub \
-  bakerba/implant
+  bakerba/implant"
 ```  
 
 ### Windows
