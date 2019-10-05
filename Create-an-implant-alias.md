@@ -4,6 +4,7 @@ You can make your life easier by creating an `implant` alias. However first you 
 
 Add your keystore password to your keychain
 ```
+security unlock-keychain ~/Library/KeyChains/login.keychain-db
 security add-generic-password -a $USER -s implant -w
 ```
 
