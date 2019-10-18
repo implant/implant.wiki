@@ -14,7 +14,7 @@ Add `--privileged` and `-v /dev/bus/usb` to your alias
 
 ### Custom keystore password
 
-If you have a custom keystore password you need to pass this to the container
+If you have a [custom keystore password](https://github.com/abaker/implant/wiki/Custom-Keystore-Password) you need to pass this to the container
 ```
 alias implant="KSPASS='your-password' docker run -e KSPASS ..."
 ```
