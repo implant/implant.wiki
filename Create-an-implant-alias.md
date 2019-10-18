@@ -1,16 +1,18 @@
-Implant needs a `-v` volume mount to persist some files between use. You can make your life easier by creating an `implant` alias
+Implant needs a `-v` volume mount to persist some files between use. You can make your life easier by creating an `implant` alias in your shell
 
-### TL;DR
-This alias should serve for most use-cases by storing keys and compiled apps in `$HOME/implant`
+### Create an alias
+
+This alias will store keys and compiled apps in `$HOME/implant`
 ```
 alias implant="docker run --rm -v $HOME/implant:root/.implant/output bakerba/implant"
 ```
+### Serve an F-Droid repository
 
-### Installing apps over USB from Linux
+Add `-p 80:80` to expose the web server to your network
 
-You need to mount your Android device in the container
+### Install apps over USB from Linux
 
-Add `--privileged` and `-v /dev/bus/usb` to your alias
+Add `--privileged` and `-v /dev/bus/usb` to mount your Android device in the container
 
 ### Custom keystore password
 
