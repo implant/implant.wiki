@@ -1,45 +1,28 @@
-You can make your life easier by creating an `implant` alias. However first you should [generate a signing key](https://github.com/abaker/implant/wiki/Generate-your-keys). Without a signing key Implant will generate unsigned APKs, which have to be manually signed before they can be installed on a device
+Implant needs a `-v` volume mount to persist some files between use. You can make your life easier by creating an `implant` alias
 
-### macOS
-
-Add your keystore password to your keychain
+### TL;DR
+This alias should serve for most use-cases by storing keys and compiled apps in `$HOME/implant`
 ```
-security unlock-keychain ~/Library/KeyChains/login.keychain-db
-security add-generic-password -a $USER -s implant -w
+alias implant="docker run --rm -v $HOME/implant:root/.implant/output bakerba/implant"
 ```
 
-Add the following alias to your shell:
+### Installing apps over USB from Linux
 
+You need to mount your Android device in the container
+
+Add `--privileged` and `-v /dev/bus/usb` to your alias
+
+### Custom keystore password
+
+If you have a custom keystore password you need to pass this to the container
 ```
-alias implant="KSPASS=$(security find-generic-password -s implant -w) docker run \
-  --rm \
-  -i \
-  -e KSPASS \
-  -v $HOME/.implant/keys/release.keystore:/root/.android/release.keystore \
-  bakerba/implant"
-```  
-
-### Linux
-
-* TODO: use secret-tool for KSPASS?
-* Mount your Android device with `--privileged -v /dev/bus/usb`
-* Mount `adbkey` and `adbkey.pub` to re-use your debug authorization across containers
-
-Add the following alias to your shell:
-
+alias implant="KSPASS='your-password' docker run -e KSPASS ..."
 ```
-alias implant="KSPASS=<your-keystore-password> docker run \
-  --rm \
-  -i \
-  -e KSPASS \
-  --privileged \
-  -v /dev/bus/usb \
-  -v $HOME/.implant/keys/release.keystore:/root/.android/release.keystore \
-  -v $HOME/.implant/keys/adbkey:/root/.android/adbkey \
-  -v $HOME/.implant/keys/adbkey.pub:/root/.android/adbkey.pub \
-  bakerba/implant"
-```  
 
-### Windows
+### Do not save compiled apps
 
-:construction:
+If you do not want to save compiled apps on your hard drive then mount your signing key only
+
+Use `-v $HOME/implant.keystore:root/.implant/output/implant.keystore` in your alias
+
+**Linux users** should also add `-v $HOME/adbkey:root/.implant/output/adbkey` to prevent debug authorization pop-ups
